@@ -1,0 +1,10 @@
+.env
+.env.*
+*.local
+.DS_Store
+node_modules/
+# Anything that looks like a secret
+*token*
+*secret*
+*credential*
+!*.template.*

@@ -1,0 +1,39 @@
+{
+  "_comment": "Roverpass managed Claude Code settings. Pushed via MDM to /Library/Application Support/ClaudeCode/managed-settings.json (Mac) and the Windows equivalent. Locks down dangerous behavior for the whole company. Settings here override user settings.",
+
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Bash(curl:* | bash)",
+      "Bash(curl:* | sh)",
+      "Bash(wget:* | bash)",
+      "Bash(npm publish:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(git push:* --force*)",
+      "Bash(git push:* origin main*)",
+      "Bash(git push:* origin master*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(open:*mailto:*)"
+    ]
+  },
+
+  "enabledMcpjsonServers": [
+    "exa",
+    "github",
+    "composio",
+    "browser-use",
+    "browserbase",
+    "peekaboo"
+  ],
+
+  "_lockdown_notes": [
+    "Block --dangerously-skip-permissions in the CLI flag policy at the MDM layer.",
+    "Force daily git-pull of the config repo via launchd (Mac) / scheduled task (Windows).",
+    "Disable user-scoped MCP install if they shouldn't add their own servers."
+  ]
+}
